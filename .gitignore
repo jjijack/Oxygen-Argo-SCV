@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# data and products (paths in config/paths.yml)
+Argo_origin/
+Argo_data/
+Argo_data_tmp/
+META_tracks/
+GLORYS_processed/
+plot_outputs/
+paper_package/
+external/
+data/*
+!data/README.md
+!data/common_vertical_grid.csv

@@ -1,0 +1,146 @@
+version: 1.6
+processing:
+
+  # Gaps across the lens affect SCV membership only. Oxygen eligibility is assessed separately.
+  scv_core_gap_profiles:
+    - 92193  # WMO 4900627, cycle 131 (McCoy 475119)
+    - 158541  # WMO 5904218, cycle 300 (McCoy 874902)
+    - 32111  # WMO 2902115, cycle 115 (McCoy 1530121)
+  # McCoy et al. (2020), section 2.1 and ArgoSCVs v1.3 proc/argo_qc_data.m.
+  # Apply the gap limit at core pressure only. Oxygen support is independent.
+  scv_core_ts_support:
+    split_dbar: 1000
+    upper_gap_dbar: 65
+    deep_gap_dbar: 105
+  circle_enlargement_factor: 1.2
+  default_delta_do_threshold: 50.0
+  depth_interval: 100.0
+  depth_merge_tolerance: 10.0
+  anomaly_min_depth: 300.0
+  anomaly_max_depth: 1000.0
+
+  argo_do_cleaning:
+    excluded_platforms: [2903010]
+    excluded_profiles: [50213, 247531, 61008]
+    collision:
+      pair_max_dz_m: 1
+      pair_relative_dz: 0.5
+      fit_half_window_m: 25
+      fit_min_levels: 5
+      min_levels: 12
+      temperature_noise: 0.02
+      do_noise: 1
+      ratio_threshold: 5
+      min_pairs: 2
+      link_m: 40
+      pad_m: 1.5
+    spike:
+      max_levels: 2
+      max_span_m: 12
+      scale_half_window_m: 50
+      do_k: 4
+      do_floor: 2
+      neighbor_ratio: 2.5
+      temperature_k: 3
+      temperature_floor: 0.01
+      salinity_k: 3
+      salinity_floor: 0.004
+
+  # Distinct control floats per set, no reused profiles, exclude all catalog floats.
+  scv_matched_control:
+    controls_per_scv: 3
+    spatial_caliper_km: 750.0
+    year_caliper: 2
+    month_caliper: 2
+    core_depth_margin_m: 50.0
+    max_depth_caliper_m: 500.0
+    core_anomaly_tolerance_m: 150.0
+    min_do_levels_below_gate: 1
+    min_ts_levels_below_gate: 1
+    eke_quantile_bins: 10
+    eke_log_scale: 0.15
+    bootstrap_iterations: 2000
+    random_seed: 42
+
+  # Retain nearby dates for the audit only. A link requires the same UTC date.
+  scv_profile_identity:
+    match_days: 5
+
+  argo_local_eke:
+    reference_years: [2002, 2022]
+    window_half_days: 15
+    box_half_width_deg: 0.5
+    stratum_cell_deg: 3.0
+    latitude_split_deg: 30.0
+    bootstrap_iterations: 2000
+    random_seed: 42
+
+  argo_do_polarity:
+    radial_radii: [0.25, 0.5, 0.75, 1.0, 1.2, 1.5, 2.0]
+    stratum_cell_deg: 3.0
+    fine_cell_deg: 1.0
+    bootstrap_iterations: 2000
+    random_seed: 42
+
+  argo_peak_robustness:
+    min_support_levels: 2
+    min_endpoint_distance_m: 50.0
+  scv_watermass:
+    analog_spice_tolerance: 0.05
+    analog_cells: 10
+    analog_sensitivity: [[0.03, 10], [0.10, 10], [0.05, 3], [0.05, 25]]
+    regression_radius_km: 1000.0
+    regression_min_cells: 20
+    surface_sigma_tolerance: 0.05
+    surface_closest_fraction: 0.3333333333333333
+    surface_spice_tolerance: 0.15
+    surface_months_north: [2, 3, 4]
+    surface_months_south: [8, 9, 10]
+    regional_boxes:
+      Western subtropical North Atlantic: [-100.0, -55.0, 20.0, 40.0]
+      Off Peru–Chile: [-100.0, -80.0, -40.0, -14.0]
+      Near Hawaii: [-161.0, -150.0, 14.0, 26.0]
+      South Indian Ocean: [20.0, 147.0, -40.0, 0.0]
+  scv_core_oxygen_structure:
+    reference_half_window_m: 100.0
+    low_core_fraction: 0.6
+    rich_min_core_oxygen: 150.0
+    bump_drop_window_m: 150.0
+    bump_min_drop: 3.0
+
+plot:
+  threshold_markers:
+    DO20: "o"
+    DO35: "s"
+    DO50: "D"
+  journal_colors:
+    ink: "#1f2933"
+    muted: "#52606d"
+    grid: "#e4e7eb"
+    neutral: "#9aa5b1"
+    light: "#cbd2d9"
+    band: "#eef3f7"
+    accent: "#e07b39"
+    land: "#d5dbe1"
+    sparse: "#e6edf3"
+    zero: "#fdf9f1"
+    lens: "#f8e3e6"
+    brick: "#a63d22"
+    minty: "#2a9d8f"
+    minty_light: "#bfe6df"
+    minty_dark: "#12524a"
+    spicy: "#d1495b"
+    eke_low: "#f4f6f8"
+    DO20: "#8fbcdb"
+    DO35: "#3b7fb6"
+    DO50: "#12355b"
+    anticyclone: "#c2462f"
+    cyclone: "#4a5fb0"
+    scv: "#f0a500"
+    spicy_o2_rich: "#e3a72f"
+    spicy_o2_rich_light: "#f9edd5"
+    spicy_o2_rich_dark: "#b28830"
+    spicy_low_o2: "#7b4e9c"
+    spicy_low_o2_light: "#ebe4f0"
+  journal_occurrence_bins: [0.0, 0.025, 0.05, 0.10, 0.20, 0.40, 1.0]
+  journal_occurrence_colors: ["#f9e5bd", "#f3c77f", "#ea9a4f", "#d4652e", "#a63d22", "#6b2416"]

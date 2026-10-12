@@ -1,0 +1,20 @@
+name: argo-meta-scv
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - pyarrow
+  - scipy
+  - matplotlib
+  - cartopy
+  - geopandas
+  - shapely
+  - gsw
+  - netcdf4
+  - zarr
+  - dask
+  - distributed
+  - tqdm
+  - pyyaml

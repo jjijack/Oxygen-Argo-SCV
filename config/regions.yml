@@ -1,0 +1,12 @@
+version: 1.2
+
+default_region: global
+
+regions:
+  global:
+    name: Global Ocean
+    lon_min: -180.0
+    lon_max: 180.0
+    lat_min: -90.0
+    lat_max: 90.0
+    crosses_dateline: true

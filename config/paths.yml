@@ -1,0 +1,16 @@
+version: 1.1
+paths:
+  argo_txt_input: ./Argo_origin
+  argo_intermediate: ./Argo_data_tmp
+  argo_parquet: ./Argo_data
+  meta_root: ../META3.2_DT_allsat
+  # Daily centers, effective radii and track identifiers only.
+  META_tracks_root: ./META_tracks
+  glorys_root: ../copernicus/GLORYS
+  glorys_processed: ./GLORYS_processed
+  mccoy_scv_csv: ./data/mccoy2020_scv/SCVs.csv
+  gpd_world_shp: ./external/natural_earth/ne_110m_admin_0_countries.shp
+  common_vertical_grid: ./data/common_vertical_grid.csv
+  plots_output: ./plot_outputs
+  woa23_root: ./data/woa23
+  glorys_surface_uv_cache: ./data/glorys_surface_uv_daily
